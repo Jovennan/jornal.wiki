@@ -177,7 +177,8 @@ Adicione o seguinte:
 ```
 
 Edite o arquivo app/controllers/noticias_controller.rb na action show:
-* ```
+
+```
 def show
 end
 ```
