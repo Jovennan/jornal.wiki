@@ -9,7 +9,9 @@ Bem vindo a wiki do nosso APP jornal!
      * password: unipe
      * host: localhost
      * port: 5432
+* No terminal execute o comando:
      * `$ rails db:create`
+* 
 * Acessando Conteúdo Estático `$ rails generate controller paginas_estaticas`
 * Na pasta: app/view/paginas_estaticas, crie o arquivo: index.html.erb
 * No arquivo insira o seguinte conteúdo: 
