@@ -138,4 +138,94 @@ Edite o arquivo app/views/noticias/show.html.erb substituindo na linha 20:
 
 No terminal execute os comandos:
 * `$ rails server`
-acesse http://localhost:3000
+* acesse: http://localhost:3000
+
+Gere o componente Comentario
+* `$ rails generate scaffold Comentario autor:string conteudo:text noticia_id:integer`
+
+Na pasta db/migrate/ edite o arquivo terminado em 'create_comentarios.rb' depois de:
+* t.timestamps
+* end
+
+* Insira:
+* `add_foreign_key :comentarios, :noticias, column: :noticia_id`
+
+No terminal execute os comandos
+* `$ rails db:migrate`
+* `$ rails server`
+
+Edite o arquivo app/models/noticia.rb acrescentando:
+* `has_many :comentarios`
+
+Edite o arquivo app/models/comentario.rb acrescentando:
+* `belongs_to :noticia`
+
+Edite o arquivo app/views/noticias/show.html.erb após a Tag de imagem:
+* `<%= image_tag(@noticia.imagem_url, :width => 600) if @noticia.imagem.present? %>`
+
+Adicione o seguinte:
+```
+<h3>Comentários</h3>
+<% @noticia.comentarios.each do |comentario| %>
+  <div>
+    <strong><%= comentario.autor %></strong>
+    <br />
+    <p><%= comentario.conteudo %><p>
+  </div>
+<% end %>
+<%= render 'comentarios/form' %>
+```
+
+Edite o arquivo app/controllers/noticias_controller.rb na action show:
+* ```
+def show
+end
+```
+E deixe-a assim:
+* ```
+def show
+    @noticia = Noticia.find(params[:id])
+    @comentario = @noticia.comentarios.build
+end
+```
+
+Edite o arquivo app/views/comentarios/_form.html.erb e após:
+* ```
+<div class="field">
+    <%= f.label :conteudo %>
+    <%= f.text_area :conteudo %>
+</div>
+```
+Adiciona:
+* ```
+<div class="field">
+    <%= f.hidden_field :noticia_id %>
+</div>
+```
+### MELHORANDO O LAYOUT
+
+Adicione classes Bootstrap
+* ```
+<div class="row">
+ <div class="col-md-6 col-mdoff-set-3 col-xs-12">
+ 
+ </div>
+</div>
+```
+* ```
+<%= link_to 'Mostrar', @noticia, class: 'btn btn-primary' %>
+<%= link_to 'voltar', noticias_path, class: 'btn btn-default' %>
+```
+* ```
+<div class="form-group">
+ <%= f.label :autor %>
+ <%= f.text_field :autor, class: 'form-control' %>
+end
+```
+* ```
+<table class="table table-hover">
+```
+No terminal execute os comandos:
+* `rails db:migrate`
+* `rails server`
+* acesse: http://localhost:3000
