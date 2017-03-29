@@ -183,7 +183,8 @@ def show
 end
 ```
 E deixe-a assim:
-* ```
+
+```
 def show
     @noticia = Noticia.find(params[:id])
     @comentario = @noticia.comentarios.build
@@ -191,41 +192,49 @@ end
 ```
 
 Edite o arquivo app/views/comentarios/_form.html.erb e após:
-* ```
+
+```
 <div class="field">
     <%= f.label :conteudo %>
     <%= f.text_area :conteudo %>
 </div>
 ```
 Adiciona:
-* ```
+ 
+```
 <div class="field">
     <%= f.hidden_field :noticia_id %>
 </div>
 ```
+
 ### MELHORANDO O LAYOUT
 
 Adicione classes Bootstrap
-* ```
+
+```
 <div class="row">
  <div class="col-md-6 col-mdoff-set-3 col-xs-12">
  
  </div>
 </div>
 ```
-* ```
+
+```
 <%= link_to 'Mostrar', @noticia, class: 'btn btn-primary' %>
 <%= link_to 'voltar', noticias_path, class: 'btn btn-default' %>
 ```
-* ```
+
+```
 <div class="form-group">
  <%= f.label :autor %>
  <%= f.text_field :autor, class: 'form-control' %>
 end
 ```
-* ```
+
+```
 <table class="table table-hover">
 ```
+
 No terminal execute os comandos:
 * `rails db:migrate`
 * `rails server`
