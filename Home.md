@@ -11,7 +11,8 @@ Bem vindo a wiki do nosso APP jornal!
      * port: 5432
 * No terminal execute o comando:
      * `$ rails db:create`
-* 
+* Acesse a pasta do rais do APP
+     * `cd jornal`
 * Acessando Conteúdo Estático `$ rails generate controller paginas_estaticas`
 * Na pasta: app/view/paginas_estaticas, crie o arquivo: index.html.erb
 * No arquivo insira o seguinte conteúdo: 
@@ -41,6 +42,8 @@ Bem vindo a wiki do nosso APP jornal!
 ### No navegador
 
 * [Sua conta do GitHub](https://github.com/new)
+* Crie um novo repositorio com o nome jornal
+## Execute os seguintes comandos no terminal:
 * `git remote add origin git@github.com:seuUsuario/jornal.git`
 * `git push -u origin master`
 
@@ -94,10 +97,45 @@ Acesse o Repositório do [Bootstrap-sass](https://github.com/twbs/bootstrap-sass
 ### Testando o Scaffold
 
 Como o Rails gera os artefatos (Models - Cotrollers - Views) automaticamente
+ 
+* Na pasta config/initializers
+* Edite o seguinte arquivo: inflections.rb
+* E copie o código disponível em: https://github.com/Jovennan/jornal/wiki/inflections.rb
 
-* Acesse o repositório 
+Gere o componente Notícia
+* `$ rails generate scaffold Noticia autor:string titulo:string conteudo:text imagem:string`
 
+No terminal  execute os comandos:
+* `$ rails db:migrate`
+* `rails server`
+* acesse http://localhost:3000
 
+No arquivo gemfile adicione:
+* gem 'carrierwave'
 
+Baixe a Gem:
+* `$ bundle install`
 
+Agora podemos gerar o código para gerenciar uploads. No terminal execute:
 
+* `rails generate uploader Imagem`
+
+Edite o arquivo app/models/noticia.rb acrescentando:
+
+*  mount_uploader :imagem, ImagemUploader
+
+Edite o arquivo app/views/noticias/_form.html.erb substituindo na linha 31:
+* `<%= f.text_field :imagem %>`, por:
+* `<%= f.file_field :imagem %>`
+
+e na linha 1:
+* `<%= form_for noticia do |f| %>`, por:
+* `<%= form_for(noticia, :html => { :multipart => true }) do |f| %>`
+
+Edite o arquivo app/views/noticias/show.html.erb substituindo na linha 20:
+* `<%= @noticia.imagem %>`, por:
+* `<%= image_tag(@noticia.imagem_url, :width => 600) if @noticia.imagem.present? %>`
+
+No terminal execute os comandos:
+* `$ rails server`
+acesse http://localhost:3000
